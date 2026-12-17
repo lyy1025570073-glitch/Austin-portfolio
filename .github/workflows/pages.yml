@@ -30,7 +30,7 @@ jobs:
       - name: Read artifact revision
         id: revision
         run: |
-          revision=$(cat deployment.txt)
+          IFS= read -r revision < deployment.txt
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
           printf 'sha=%s\n' "$revision" >> "$GITHUB_OUTPUT"
 
